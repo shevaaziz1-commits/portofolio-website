@@ -1,33 +1,106 @@
 
-/* PENGATURAN DASAR */
+/* =====================================
+   PENGATURAN TEMA
+===================================== */
+
+:root {
+    --bg: #ffffff;
+    --bg-secondary: #f3f3f3;
+    --bg-card: #ffffff;
+    --bg-input: #ffffff;
+
+    --text: #222222;
+    --text-secondary: #555555;
+
+    --border: #dddddd;
+    --accent: #e60023;
+}
+
+/* TEMA GELAP */
+
+body.dark {
+    --bg: #080808;
+    --bg-secondary: #151515;
+    --bg-card: #191919;
+    --bg-input: #1b1b1b;
+
+    --text: #ffffff;
+    --text-secondary: #cccccc;
+
+    --border: #444444;
+    --accent: #e60023;
+}
+
+
+/* =====================================
+   PENGATURAN DASAR
+===================================== */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    scroll-behavior: smooth;
+}
+
+html {
+    scroll-behavior: auto;
+    scroll-padding-top: 80px;
 }
 
 body {
-    background-color: #080808;
-    color: white;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: 'Montserrat', sans-serif;
     line-height: 1.7;
+
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
 }
 
-/* NAVBAR */
+/* TRANSISI WARNA */
+
+header,
+nav,
+main,
+section,
+footer,
+.project-card,
+table,
+td,
+th,
+input,
+textarea,
+p,
+h1,
+h2,
+h3,
+a,
+label {
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease;
+}
+
+
+/* =====================================
+   NAVBAR
+===================================== */
 
 header {
-    background-color: #111;
+    background-color: var(--bg-secondary);
     padding: 20px 9%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 3px solid #e60023;
+
+    border-bottom: 3px solid var(--accent);
 }
 
 header h2 {
-    color: #e60023;
+    color: var(--accent);
     font-size: 25px;
 }
 
@@ -37,36 +110,42 @@ nav {
 }
 
 nav a {
-    color: white;
+    color: var(--text);
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
-    transition: 0.3s;
 }
 
 nav a:hover {
-    color: #e60023;
+    color: var(--accent);
 }
 
-/* HERO */
+
+/* =====================================
+   HERO
+===================================== */
 
 #hero {
     min-height: 85vh;
     padding: 90px 9%;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
     text-align: center;
+    background-color: var(--bg);
 }
 
 #hero h1 {
     font-size: 55px;
     margin-bottom: 15px;
+    color: var(--text);
 }
 
 #hero h2 {
-    color: #e60023;
+    color: var(--accent);
     font-size: 25px;
     margin-bottom: 25px;
 }
@@ -76,15 +155,18 @@ nav a:hover {
     height: 240px;
     object-fit: cover;
     border-radius: 50%;
-    border: 5px solid #e60023;
+    border: 5px solid var(--accent);
     margin-top: 20px;
 }
 
-/* ABOUT */
+
+/* =====================================
+   ABOUT
+===================================== */
 
 #about {
     padding: 80px 9%;
-    background-color: #151515;
+    background-color: var(--bg-secondary);
 }
 
 #about h2,
@@ -92,22 +174,25 @@ nav a:hover {
 #contact h2,
 #project h2 {
     font-size: 32px;
-    color: #e60023;
+    color: var(--accent);
     margin-bottom: 25px;
 }
 
 #about p {
     max-width: 950px;
-    color: #ccc;
+    color: var(--text-secondary);
     font-size: 15px;
     line-height: 2;
 }
 
-/* PROJECT */
+
+/* =====================================
+   PROJECT
+===================================== */
 
 #project {
     padding: 80px 9%;
-    background-color: #080808;
+    background-color: var(--bg);
 }
 
 .project-container {
@@ -121,20 +206,27 @@ nav a:hover {
     flex: 1 1 250px;
     max-width: 350px;
     padding: 30px;
-    background-color: #191919;
-    border: 1px solid #333;
+
+    background-color: var(--bg-card);
+    color: var(--text);
+
+    border: 1px solid var(--border);
     border-radius: 12px;
-    transition: 0.3s;
+
+    transition: transform 0.3s ease,
+                background-color 0.4s ease,
+                color 0.4s ease,
+                border-color 0.4s ease;
 }
 
 .project-card h3 {
-    color: #e60023;
+    color: var(--accent);
     font-size: 20px;
     margin-bottom: 15px;
 }
 
 .project-card p {
-    color: #ccc;
+    color: var(--text-secondary);
     font-size: 14px;
     margin-bottom: 20px;
 }
@@ -142,55 +234,63 @@ nav a:hover {
 .project-card a {
     display: inline-block;
     color: white;
-    background-color: #e60023;
+    background-color: var(--accent);
+
     text-decoration: none;
     padding: 10px 20px;
     border-radius: 6px;
     font-size: 13px;
-    transition: 0.3s;
 }
 
 .project-card:hover {
     transform: translateY(-8px);
-    border-color: #e60023;
+    border-color: var(--accent);
     box-shadow: 0 8px 25px rgba(230, 0, 35, 0.2);
 }
 
-/* SKILL */
+
+/* =====================================
+   SKILL
+===================================== */
 
 #skill {
     padding: 80px 9%;
-    background-color: #151515;
+    background-color: var(--bg-secondary);
 }
 
 table {
     width: 100%;
     max-width: 750px;
     border-collapse: collapse;
-    color: white;
+    color: var(--text);
 }
 
 th {
-    background-color: #e60023;
+    background-color: var(--accent);
+    color: white;
     padding: 15px;
     text-align: left;
 }
 
 td {
     padding: 15px;
-    background-color: #202020;
-    border: 1px solid #444;
+    background-color: var(--bg-card);
+    color: var(--text);
+    border: 1px solid var(--border);
 }
 
 tr:hover td {
-    background-color: #303030;
+    background-color: var(--bg-secondary);
 }
 
-/* CONTACT */
+
+/* =====================================
+   CONTACT
+===================================== */
 
 #contact {
     padding: 80px 9%;
-    background-color: #080808;
+    background-color: var(--bg);
 }
 
 form {
@@ -200,6 +300,7 @@ form {
 label {
     display: block;
     margin-bottom: 8px;
+    color: var(--text);
 }
 
 input,
@@ -207,9 +308,11 @@ textarea {
     width: 100%;
     padding: 13px;
     margin-bottom: 20px;
-    background-color: #1b1b1b;
-    border: 1px solid #444;
-    color: white;
+
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+
+    color: var(--text);
     border-radius: 6px;
     font-family: inherit;
 }
@@ -220,23 +323,57 @@ textarea {
 
 button {
     padding: 13px 30px;
-    background-color: #e60023;
+    background-color: var(--accent);
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background-color: #b8001c;
+    transform: translateY(-3px);
+}
+
+/* TOMBOL DARK MODE */
+
+#btn-tema {
+    padding: 10px 15px;
+    background-color: var(--accent);
     color: white;
     border: none;
     border-radius: 6px;
     cursor: pointer;
 }
 
-/* FOOTER */
 
-footer {
-    background-color: #111;
-    text-align: center;
-    padding: 25px;
-    color: #aaa;
+/* PESAN KONFIRMASI */
+
+#konfirmasi {
+    color: #16a34a;
+    font-weight: bold;
+    margin-top: 15px;
 }
 
-/* RESPONSIVE DESIGN */
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    background-color: var(--bg-secondary);
+    text-align: center;
+    padding: 25px;
+    color: var(--text-secondary);
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 768px) {
 
@@ -295,9 +432,5 @@ footer {
     td {
         padding: 10px 7px;
     }
-}
-button:hover {
-    background-color: #b8001c;
-    transform: translateY(-3px);
-    transition: 0.3s;
+
 }

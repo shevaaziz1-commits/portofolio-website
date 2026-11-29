@@ -24,6 +24,7 @@
     <a href="#project">Proyek</a>
     <a href="#skill">Skill</a>
     <a href="#contact">Kontak</a>
+    <button id="btn-tema">Dark Mode</button>
 </nav>
     </header>
 
@@ -157,7 +158,7 @@
         <section id="contact">
             <h2>Contact Me</h2>
 
-    <form>
+    <form id="form-kontak">
         <label for="nama">Nama:</label>
         <input type="text" id="nama" name="nama" required>
 
@@ -175,6 +176,7 @@
 
         <button type="submit">Submit</button>
     </form>
+    <p id="konfirmasi"></p>
         </section>
 
     </main>
@@ -182,16 +184,7 @@
     <footer>
      <p>Copyright &copy; 2026 Sheva Aziz</p>
     </footer>
-<script>
-    const form = document.querySelector("form");
 
-    form.addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        alert("Pesan berhasil dikirim!");
-
-        form.reset();
-    });
-</script>
+<script src="script.js"></script>
 </body>
 </html>
